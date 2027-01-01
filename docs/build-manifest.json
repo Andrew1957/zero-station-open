@@ -1,0 +1,349 @@
+{
+  "release": "7.0.0",
+  "musicSha256": "598b2b91df1d0c418f804140be2925f803a77ecc7ffc7f03ca74bb8704c86115",
+  "version": 4,
+  "format": "ZSP4",
+  "selfContained": true,
+  "externalRuntimeRequests": 0,
+  "networkScope": "Offline single player requires no network. Hosted mode can cache static app files. Co-op connects to the chosen room server.",
+  "payloadElementId": "zero-payload",
+  "encoding": "gzip-base64",
+  "headerBytes": 8,
+  "offsetBase": "immediately after the UTF-8 JSON manifest",
+  "manifestBytes": 7198,
+  "uncompressedPackBytes": 6743478,
+  "gzipBytes": 3620396,
+  "htmlBytes": 5827236,
+  "htmlSha256": "bd0159b5d32875203326d2fd7a9ae1892a9765db8c14ece7969c5db58131e396",
+  "baselineV3HtmlBytes": 14311561,
+  "reductionPercent": 59.28,
+  "config": {
+    "surfaces": {
+      "concrete": {
+        "meters": 4,
+        "auxCodec": "normal-rgb-roughness-gray-atlas",
+        "auxSize": 512,
+        "auxLayout": [
+          "normalR",
+          "normalG",
+          "normalB",
+          "roughness"
+        ]
+      },
+      "asphalt": {
+        "meters": 3,
+        "auxCodec": "normal-rgb-roughness-gray-atlas",
+        "auxSize": 512,
+        "auxLayout": [
+          "normalR",
+          "normalG",
+          "normalB",
+          "roughness"
+        ]
+      },
+      "brick": {
+        "meters": 3,
+        "auxCodec": "normal-rgb-roughness-gray-atlas",
+        "auxSize": 512,
+        "auxLayout": [
+          "normalR",
+          "normalG",
+          "normalB",
+          "roughness"
+        ]
+      },
+      "rust": {
+        "meters": 2,
+        "auxCodec": "normal-rgb-roughness-gray-atlas",
+        "auxSize": 512,
+        "auxLayout": [
+          "normalR",
+          "normalG",
+          "normalB",
+          "roughness"
+        ]
+      }
+    },
+    "characters": {},
+    "environment": {
+      "encoding": "rgbe-xdelta",
+      "width": 1024,
+      "height": 512
+    }
+  },
+  "scripts": [
+    {
+      "name": "dist/assets/three.min.js",
+      "offset": 0,
+      "length": 703032,
+      "sha256": "32c80491c64d02b4d873a064eb1d7c657aa65d5a58b1a9ac29b71b23fdf776cf"
+    },
+    {
+      "name": "src/vendor/gltf-loader.js",
+      "offset": 703032,
+      "length": 151266,
+      "sha256": "d05302090a49b42101c8160f575c90e3fc975ce077246276f4693afef18600f3"
+    },
+    {
+      "name": "src/vendor/skeleton-utils.js",
+      "offset": 854298,
+      "length": 12334,
+      "sha256": "1f92957abd834f50122a107fb1042cbe756d8946ee886df82d1818507e7a6bd1"
+    },
+    {
+      "name": "src/vendor/rgbe-loader.js",
+      "offset": 866632,
+      "length": 13877,
+      "sha256": "25580be74bee199371298f2ad4e1b0dc7ea27f3a88a7502a2295fd184462592d"
+    },
+    {
+      "name": "src/vendor/qrcode.js",
+      "offset": 880509,
+      "length": 56694,
+      "sha256": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c"
+    },
+    {
+      "name": "src/relay.js",
+      "offset": 937203,
+      "length": 9646,
+      "sha256": "5a5e176831720ce9266925a3176d2459ea46b7f6cd68b5d87356b453197f6c85"
+    },
+    {
+      "name": "src/materials.js",
+      "offset": 946849,
+      "length": 25656,
+      "sha256": "8b6dac7bbcd496be97df3ce2fdf8ee991de7e56240ae619f17c843ee16e178b0"
+    },
+    {
+      "name": "src/architecture.js",
+      "offset": 972505,
+      "length": 14069,
+      "sha256": "ed55df27362cd6e3f549d0305feb430dd89f990718a6340d37272fab054b7a3b"
+    },
+    {
+      "name": "src/world.js",
+      "offset": 986574,
+      "length": 27755,
+      "sha256": "6c234770480e9c9f26ddf01112827aeb4a80738ce3ee9dbe15d9c3860002f5c0"
+    },
+    {
+      "name": "src/npc.js",
+      "offset": 1014329,
+      "length": 14246,
+      "sha256": "0f81a54de2342af44b74c377431ef7b5765edc9d42e9b3790588e793b82821ce"
+    },
+    {
+      "name": "src/combat.js",
+      "offset": 1028575,
+      "length": 22958,
+      "sha256": "3e3276e666803d389184cdb0549dc96f8c167f10e70ac6d04ca985e43f8c75bd"
+    },
+    {
+      "name": "src/operations.js",
+      "offset": 1051533,
+      "length": 8452,
+      "sha256": "c6e34c58c4e64071b79d2461bcc992f40dc44898070100a3cbe66e268c403194"
+    },
+    {
+      "name": "src/navigation.js",
+      "offset": 1059985,
+      "length": 3282,
+      "sha256": "3393222412c10a3144050cab0837a5f7292870c828fd7628387d8a492e28d032"
+    },
+    {
+      "name": "src/batch.js",
+      "offset": 1063267,
+      "length": 2664,
+      "sha256": "46ce92c39f08aae1528ae74009f41147fb3722bd4f064ffc41c49de15112651e"
+    },
+    {
+      "name": "src/vehicles.js",
+      "offset": 1065931,
+      "length": 8664,
+      "sha256": "9be45598b9d13a725e8832614d92640f0eba11f96c8d2218a8d4f640aec45e0f"
+    },
+    {
+      "name": "src/epilogue.js",
+      "offset": 1074595,
+      "length": 11642,
+      "sha256": "85839d90ea57356cbd73ff0ec86230e8e1d4f609575b771007b925c546a0454b"
+    },
+    {
+      "name": "src/platform.js",
+      "offset": 1086237,
+      "length": 9224,
+      "sha256": "1545fdd7b7d9327db4ba0b20a1a9cb84078cc3763722361dd6186e84827fd8f2"
+    },
+    {
+      "name": "src/field.js",
+      "offset": 1095461,
+      "length": 11067,
+      "sha256": "1e5d6fb5642305987d639dae41f9b6f73dcced8c2edfc8cc9ca5e8984eea6e67"
+    },
+    {
+      "name": "src/soundscape.js",
+      "offset": 1106528,
+      "length": 4331,
+      "sha256": "6c082bc2adb8cc1b2c4543e9ee57deea68c757dfd4cb04747dffdfe5f6169244"
+    },
+    {
+      "name": "src/mission.js",
+      "offset": 1110859,
+      "length": 18778,
+      "sha256": "416d1d3e8144790fde76d3e0e2ab99339050c7a47071eff0bfcf188fe441cf9a"
+    },
+    {
+      "name": "src/terminal.js",
+      "offset": 1129637,
+      "length": 12605,
+      "sha256": "7d70cc311166aa98520f47b4bc281d11e2b294c7f2fd4a9bf9b6aece5be14358"
+    },
+    {
+      "name": "src/weapon.js",
+      "offset": 1142242,
+      "length": 24950,
+      "sha256": "03b6851645b76a0107311cf09f67680b2adc4833dfc0616ac1511075f4f82907"
+    },
+    {
+      "name": "src/graphics.js",
+      "offset": 1167192,
+      "length": 22956,
+      "sha256": "9cb6459144fd2fcdaa20d789809f55ad3ee0a9fa2f430b6a875156e2c7f928b1"
+    },
+    {
+      "name": "src/software-renderer.js",
+      "offset": 1190148,
+      "length": 39086,
+      "sha256": "ef88cd1e2e2a5002ea8c5d19045dd9cc34d8efed588ee5ea44ec5679c03a808c"
+    },
+    {
+      "name": "src/cloud-link.js",
+      "offset": 1229234,
+      "length": 20361,
+      "sha256": "c3331e38b5cbf96874352de04aa10b6abcc93e738537200c72b95325c48d40b4"
+    },
+    {
+      "name": "src/team-link.js",
+      "offset": 1249595,
+      "length": 22489,
+      "sha256": "e075fa746ef398804ba06597276aa09023945580a5463a3fcfb6d56f485f428f"
+    },
+    {
+      "name": "src/team.js",
+      "offset": 1272084,
+      "length": 23927,
+      "sha256": "8bd976f2461864f8a6789a7b6b5b737944bf2872d49f0cf93326470eb55ad58a"
+    },
+    {
+      "name": "src/game.js",
+      "offset": 1296011,
+      "length": 72019,
+      "sha256": "b9651d2c9aa2b05a1720795d8b828a31223d895f4713fe43b2646df8f3b7aef5"
+    }
+  ],
+  "assets": [
+    {
+      "name": "assets/optimized/textures/concrete-color.webp",
+      "offset": 1368030,
+      "length": 313646,
+      "sha256": "b75cddfc660d66d3cf5b51b059e56e0018aa508073364328c4eae4944b5c7ed4",
+      "key": "surfaces.concrete.map",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/concrete-aux.webp",
+      "offset": 1681676,
+      "length": 61928,
+      "sha256": "ad1c27a8764fdb488e49134d28dc3f334bad46be70eef013e318eade695954a2",
+      "key": "surfaces.concrete.aux",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/asphalt-color.webp",
+      "offset": 1743604,
+      "length": 455162,
+      "sha256": "ed86c9167c024e5966cd4865d01bd001d328cc4b83d16569df54eb49bc412c79",
+      "key": "surfaces.asphalt.map",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/asphalt-aux.webp",
+      "offset": 2198766,
+      "length": 327370,
+      "sha256": "15cf2aec442dae474847e5ee083f959b43260ba470a81528a99a26a4f44a2c94",
+      "key": "surfaces.asphalt.aux",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/brick-color.webp",
+      "offset": 2526136,
+      "length": 252084,
+      "sha256": "a3b98c2c9827229f3073768073279b75ec4662f3fc0d081f9b22a8098428f0c2",
+      "key": "surfaces.brick.map",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/brick-aux.webp",
+      "offset": 2778220,
+      "length": 246774,
+      "sha256": "5d87192580e2f93f849d4bc137951a2153097dd5d4d47b752a2fd4dbf0bff4ee",
+      "key": "surfaces.brick.aux",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/rust-color.webp",
+      "offset": 3024994,
+      "length": 177416,
+      "sha256": "ac49eb97e3823d5de03fe7e6f3ea03a2451388faf4e258c48ad82122004c5443",
+      "key": "surfaces.rust.map",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/optimized/textures/rust-aux.webp",
+      "offset": 3202410,
+      "length": 69838,
+      "sha256": "ba21b44db58ef4d97599cbe94754d49e0d97c3f64d88106a7f48bf5a21e1e919",
+      "key": "surfaces.rust.aux",
+      "mime": "image/webp"
+    },
+    {
+      "name": "assets/audio/harbor.mp3",
+      "offset": 3272248,
+      "length": 174096,
+      "sha256": "c90b8098d19177745899feb829502a61c83be7ac28f33fbdcf113e8dc65cc14e",
+      "key": "audio.harbor",
+      "mime": "audio/mpeg"
+    },
+    {
+      "name": "assets/audio/squall.mp3",
+      "offset": 3446344,
+      "length": 190944,
+      "sha256": "732b4e9374d1125cf05e6263b552bde1580c5f05c2c76696775cba67ba31535b",
+      "key": "audio.squall",
+      "mime": "audio/mpeg"
+    },
+    {
+      "name": "assets/optimized/characters/responder.glb-shuffle",
+      "offset": 3637288,
+      "length": 1001832,
+      "sha256": "a2b1b479e7f56598ae7865d2c7d4b5c2e9cb83a09c22702f312cc0d90ce0e83c",
+      "key": "characters.soldier",
+      "mime": "model/gltf-binary",
+      "codec": "byte-shuffle",
+      "shuffle": {
+        "byteOffset": 17484,
+        "byteLength": 757200,
+        "width": 4
+      },
+      "decodedSha256": "a766bab51f422253071d92dba1239788369004de425a762532f1a903be762276"
+    },
+    {
+      "name": "assets/optimized/environment/sky.rgbe-xdelta",
+      "offset": 4639120,
+      "length": 2097152,
+      "sha256": "b64bbc02d71946aad246d83c762c32b04b65338b0f0eb5089bb08cd97f02bdc1",
+      "key": "environment.sky",
+      "mime": "application/octet-stream"
+    }
+  ]
+}

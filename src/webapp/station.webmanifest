@@ -1,0 +1,17 @@
+{
+  "name": "零号哨站 · 潮汐行动",
+  "short_name": "零号哨站",
+  "lang": "zh-CN",
+  "description": "海岸救援队 · 单人战役与 2–4 人小队联机",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#10242a",
+  "background_color": "#10242a",
+  "icons": [
+    {"src":"station-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"station-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

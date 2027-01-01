@@ -1,0 +1,648 @@
+/* Harbor radio / squad terminal */
+button,
+.arrow,
+.team-action {
+  font-variant-emoji: text;
+}
+.sorties {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.sorties button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  gap: 6px;
+}
+.sorties button span {
+  margin: 0;
+}
+.sorties small {
+  display: none;
+}
+#teamOpen {
+  border-color: #90dddab0;
+  background: #174043de;
+  color: #9af0de;
+}
+#teamOpen svg {
+  width: 19px;
+  height: 19px;
+}
+#teamPanel {
+  display: grid;
+  place-items: center;
+  padding: max(15px, var(--safeT)) max(20px, var(--safeR)) max(15px, var(--safeB))
+    max(20px, var(--safeL));
+  background:
+    linear-gradient(100deg, #071419ef, #0b1a21a3),
+    repeating-linear-gradient(0deg, #8ad4a512 0 1px, transparent 1px 42px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.team-card {
+  width: min(100%, 720px);
+  background: linear-gradient(120deg, #122e35f7, #0a1a21fa 74%);
+  padding: 24px 34px;
+  border: 1px solid #a3c0b843;
+  box-shadow: 0 28px 90px #040e13a6;
+  border-top: 3px solid var(--lime);
+  font-size: 14px;
+  margin: auto;
+  touch-action: pan-y;
+}
+.team-card header,
+.call-sign,
+.room-label,
+#teamRoster li,
+.team-server {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.team-card header {
+  justify-content: space-between;
+}
+.team-card .eyebrow {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+}
+.team-card button {
+  background: transparent;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.team-card button:hover:not(:disabled) {
+  color: var(--lime);
+}
+.team-card h2 {
+  margin: 12px 0 18px;
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.team-card h2 span,
+#roomCode {
+  color: var(--lime);
+}
+.call-sign {
+  width: max-content;
+  font-weight: 650;
+  color: #cbe1db;
+}
+.team-card input {
+  height: 45px;
+  min-width: 0;
+  color: var(--paper);
+  border: 1px solid #7aa09977;
+  background: #06181fad;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 11px;
+  outline-offset: 1px;
+  outline-color: var(--lime);
+  border-radius: 2px;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}
+.team-card input::placeholder {
+  color: #8fa9a6;
+  font-size: 13px;
+}
+#teamName {
+  width: 190px;
+}
+.team-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0 8px;
+}
+.team-columns > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  background: #15313c73;
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+.team-columns label,
+.team-columns b {
+  font-weight: 650;
+  font-size: 17px;
+}
+.team-card p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+  color: #b8cfcb;
+}
+.team-card .team-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--lime);
+  padding: 0 16px;
+  min-height: 48px;
+  width: 100%;
+  color: #142321;
+  font-size: 15px;
+  font-weight: 750;
+  border: 1px solid transparent;
+}
+.team-card .team-action:hover:not(:disabled) {
+  color: var(--ink);
+  background: #e5ffc0;
+}
+.team-action span {
+  font-size: 22px;
+}
+.team-card #teamJoin {
+  background: #164447;
+  border: 1px solid #7de0d0a6;
+  color: var(--cyan);
+}
+.team-card #teamJoin:hover:not(:disabled) {
+  background: #1a5352;
+  color: white;
+}
+#teamStatus {
+  color: var(--orange);
+  font-size: 13px;
+  min-height: 20px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.team-server {
+  min-height: 46px;
+}
+#publicLobby {
+  padding-left: 0;
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#relayOption {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#relayOption span {
+  color: #aac1bb;
+  font-size: 13px;
+}
+#relayOnly {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--lime);
+}
+@media (max-width: 560px) {
+  .team-server {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #relayOption {
+    white-space: nowrap;
+  }
+  #relayOption span {
+    white-space: normal;
+    font-size: 12px;
+  }
+}
+#teamServer {
+  flex: 1;
+}
+#serverToggle {
+  color: var(--muted);
+  padding-left: 0;
+}
+.room-label {
+  gap: 20px;
+}
+#roomCode {
+  font:
+    800 clamp(28px, 4vw, 40px) / 1.1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+#roomPlayers {
+  color: #bdcdc8;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.room-layout {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  gap: 26px;
+  align-items: stretch;
+}
+.room-layout > div:first-child {
+  min-width: 0;
+}
+.room-options {
+  display: flex;
+  gap: 6px;
+}
+.room-options button {
+  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  background: #05141a7a;
+  border: 1px solid var(--line);
+}
+.room-options button:disabled {
+  opacity: 0.8;
+}
+.room-options button.chosen {
+  background: #214840;
+  color: var(--lime);
+  border-color: #d2f59b88;
+}
+.room-options #teamLevel {
+  flex: 0 0 22%;
+  color: var(--cyan);
+}
+#teamBrief {
+  margin: 10px 0;
+  min-height: 42px;
+}
+#teamRoster {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 16px;
+}
+#teamRoster li {
+  height: 41px;
+  margin-top: 2px;
+  padding: 0 10px;
+  background: #75989315;
+  gap: 10px;
+}
+#teamRoster li span {
+  white-space: pre;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#teamRoster li b {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#teamRoster .unfilled {
+  color: #849c99;
+}
+#teamRoster b.set {
+  color: var(--lime);
+}
+#teamRoster button {
+  color: var(--orange);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+#teamStart {
+  justify-content: center;
+}
+.invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #74d6c749;
+  background: #0d272d;
+  text-align: center;
+}
+#inviteQR {
+  display: block;
+  width: min(82%, 170px);
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.invitation b {
+  font-size: 13px;
+  color: var(--cyan);
+}
+#inviteHost {
+  color: #abc6c1;
+  overflow-wrap: anywhere;
+  max-width: 96%;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.invitation button {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#teamBars {
+  position: absolute;
+  top: max(185px, 27%);
+  left: max(30px, var(--safeL));
+  width: 142px;
+}
+.team-bar {
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  background: #091d25ba;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.team-bar span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-bar i {
+  display: block;
+  margin-top: 4px;
+  height: 3px;
+  background: currentColor;
+}
+.member-badge {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: #071d27b8;
+  pointer-events: none;
+  padding: 4px 7px;
+  font-size: 12px;
+  border-bottom: 2px solid currentColor;
+  max-width: 160px;
+  white-space: nowrap;
+}
+.team-pin {
+  color: #ffe69f;
+}
+#teamMark {
+  pointer-events: auto;
+  position: absolute;
+  left: max(30px, var(--safeL));
+  bottom: 280px;
+  font-size: 12px;
+  color: var(--cyan);
+  background: #0b2934d6;
+  border: 1px solid #7de0d06e;
+  padding: 8px 12px;
+}
+#teamAlert,
+#teamDown {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: #0c1c22ef;
+  border-left: 3px solid var(--orange);
+  color: #ffcdab;
+  font-weight: 650;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 14px;
+  max-width: 80vw;
+  width: max-content;
+}
+#teamDown {
+  top: 57%;
+}
+.in-team #resultCopy {
+  white-space: normal;
+  line-height: 1.8;
+}
+.touch #teamMark {
+  top: max(160px, calc(var(--safeT) + 145px));
+  left: auto;
+  right: max(var(--safeR), 24px);
+  bottom: auto;
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  #teamPanel {
+    padding-top: 6px;
+    padding-bottom: max(7px, var(--safeB));
+  }
+  .team-card {
+    padding: 10px 22px 6px;
+    font-size: 12px;
+    width: min(100%, 652px);
+  }
+  .team-card h2 {
+    font-size: 28px;
+    margin: 3px 0 10px;
+  }
+  .team-card .eyebrow {
+    font-size: 9px;
+  }
+  .team-card button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .team-card input {
+    height: 35px;
+  }
+  #teamEntry {
+    position: relative;
+  }
+  .call-sign {
+    position: absolute;
+    right: 0;
+    top: -3px;
+  }
+  #teamName {
+    width: 138px;
+  }
+  .team-columns {
+    margin-top: 15px;
+    gap: 10px;
+  }
+  .team-columns > div {
+    gap: 8px;
+    padding: 12px;
+  }
+  .team-columns label,
+  .team-columns b {
+    font-size: 14px;
+  }
+  .team-card p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .team-card .team-action {
+    min-height: 37px;
+    font-size: 14px;
+    padding: 0 11px;
+  }
+  .team-server {
+    min-height: 30px;
+  }
+  #teamStatus {
+    margin: 4px 0;
+    min-height: 16px;
+    font-size: 12px;
+  }
+  #roomCode {
+    font-size: 25px;
+    margin: 2px 0 7px;
+  }
+  .room-layout {
+    gap: 15px;
+    grid-template-columns: 1fr 31%;
+  }
+  #teamRoster {
+    margin: 5px 0 8px;
+  }
+  #teamRoster li {
+    height: 29px;
+  }
+  #teamRoster li b {
+    font-size: 11px;
+  }
+  #teamBrief {
+    font-size: 11px;
+    min-height: 16px;
+    margin: 5px 0;
+  }
+  .invitation {
+    gap: 5px;
+  }
+  #inviteQR {
+    width: min(40vh, 78%, 158px);
+  }
+  .invitation b,
+  #inviteHost {
+    font-size: 11px;
+  }
+  #teamBars {
+    left: calc(max(var(--safeL), 18px) + 162px);
+    top: 14px;
+    width: 94px;
+  }
+  .team-bar {
+    margin-bottom: 3px;
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  .team-bar i {
+    height: 2px;
+    margin-top: 2px;
+  }
+  .member-badge {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+  .touch #teamMark,
+  #teamMark {
+    top: 58px;
+    bottom: auto;
+    left: auto;
+    right: calc(max(var(--safeR), 20px) + 86px);
+    min-height: 35px;
+    min-width: 48px;
+    padding: 5px 8px;
+  }
+  #teamAlert,
+  #teamDown {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .in-team #toast {
+    top: 26%;
+  }
+  .in-team #lookHelp {
+    display: none;
+  }
+  .touch .masthead,
+  .touch .menu-footer {
+    left: max(28px, var(--safeL));
+    right: max(28px, var(--safeR));
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #teamPanel {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .team-card {
+    padding: 16px;
+  }
+  .team-columns,
+  .room-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .team-columns > div {
+    gap: 10px;
+    padding: 15px;
+  }
+  .team-card h2 {
+    margin: 10px 0;
+  }
+  .team-card .team-action {
+    min-height: 42px;
+  }
+  #teamRoster li {
+    height: 35px;
+  }
+  .invitation {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    padding: 10px;
+    gap: 4px;
+    align-items: center;
+  }
+  #inviteQR {
+    grid-row: 1 / 4;
+    width: 116px;
+  }
+  .invitation div {
+    grid-column: 2;
+  }
+  #inviteHost {
+    font-size: 11px;
+  }
+  #teamBars {
+    top: calc(var(--safeT) + 112px);
+    left: 12px;
+    width: 106px;
+  }
+  .team-bar {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .touch #teamMark {
+    top: calc(var(--safeT) + 228px);
+    right: 17px;
+  }
+  #teamOpen svg {
+    width: 14px;
+  }
+}
+@media (max-width: 705px) and (orientation: landscape) {
+  #teamBars {
+    left: calc(max(var(--safeL), 18px) + 149px);
+    width: 80px;
+  }
+  .team-card {
+    padding-inline: 13px;
+  }
+  .room-layout {
+    grid-template-columns: 1fr 28%;
+  }
+}

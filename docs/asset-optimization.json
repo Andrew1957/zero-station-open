@@ -1,0 +1,455 @@
+{
+  "formatVersion": 1,
+  "strategy": "1024 px photographic color + 512 px vector-filtered normal/roughness atlas; full character mesh/rig/animation and 1K character color/normal; lossless original-resolution RGBE sky",
+  "rebuild": "python3 scripts/optimize-assets.py",
+  "requirements": [
+    "Python 3",
+    "Pillow with WebP support",
+    "NumPy"
+  ],
+  "originalAssetsKept": true,
+  "surfaces": [
+    {
+      "kind": "concrete",
+      "sourceFiles": {
+        "map": {
+          "path": "assets/textures/concrete-map.jpg",
+          "bytes": 543902
+        },
+        "normal": {
+          "path": "assets/textures/concrete-normal.jpg",
+          "bytes": 114299
+        },
+        "roughness": {
+          "path": "assets/textures/concrete-roughness.jpg",
+          "bytes": 215714
+        }
+      },
+      "sourceBytes": 873915,
+      "optimizedBytes": 375574,
+      "color": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "quality": 88,
+        "lossy": true,
+        "encodingPsnrDb": 39.9009
+      },
+      "auxiliary": {
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "sampleDimensions": [
+          512,
+          512
+        ],
+        "atlasDimensions": [
+          2048,
+          512
+        ],
+        "quality": 92,
+        "lossy": true,
+        "normalFilter": "Normalize source vectors, Lanczos resize each linear vector channel, renormalize, quantize to RGB8",
+        "normalEncodingError": {
+          "meanDegrees": 0.78055,
+          "p95Degrees": 1.87565,
+          "maxDegrees": 5.25561
+        },
+        "roughnessEncodingPsnrDb": 44.1365,
+        "metricScope": "Encoding error at the final 512 resolution, including normal 8-bit quantization; excludes the deliberate spatial downsampling from 1024.",
+        "browserDecode": "Decode opaque WebP without color profiles; read red from a 2D canvas, split four horizontal tiles, normalize reconstructed normals, and use NoColorSpace textures."
+      }
+    },
+    {
+      "kind": "asphalt",
+      "sourceFiles": {
+        "map": {
+          "path": "assets/textures/asphalt_02-map.jpg",
+          "bytes": 731707
+        },
+        "normal": {
+          "path": "assets/textures/asphalt_02-normal.jpg",
+          "bytes": 1240122
+        },
+        "roughness": {
+          "path": "assets/textures/asphalt_02-roughness.jpg",
+          "bytes": 544032
+        }
+      },
+      "sourceBytes": 2515861,
+      "optimizedBytes": 782532,
+      "color": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "quality": 88,
+        "lossy": true,
+        "encodingPsnrDb": 39.2066
+      },
+      "auxiliary": {
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "sampleDimensions": [
+          512,
+          512
+        ],
+        "atlasDimensions": [
+          2048,
+          512
+        ],
+        "quality": 92,
+        "lossy": true,
+        "normalFilter": "Normalize source vectors, Lanczos resize each linear vector channel, renormalize, quantize to RGB8",
+        "normalEncodingError": {
+          "meanDegrees": 1.06455,
+          "p95Degrees": 2.12254,
+          "maxDegrees": 4.72431
+        },
+        "roughnessEncodingPsnrDb": 42.5963,
+        "metricScope": "Encoding error at the final 512 resolution, including normal 8-bit quantization; excludes the deliberate spatial downsampling from 1024.",
+        "browserDecode": "Decode opaque WebP without color profiles; read red from a 2D canvas, split four horizontal tiles, normalize reconstructed normals, and use NoColorSpace textures."
+      }
+    },
+    {
+      "kind": "brick",
+      "sourceFiles": {
+        "map": {
+          "path": "assets/textures/brick_wall_001-map.jpg",
+          "bytes": 574381
+        },
+        "normal": {
+          "path": "assets/textures/brick_wall_001-normal.jpg",
+          "bytes": 295215
+        },
+        "roughness": {
+          "path": "assets/textures/brick_wall_001-roughness.jpg",
+          "bytes": 211093
+        }
+      },
+      "sourceBytes": 1080689,
+      "optimizedBytes": 498858,
+      "color": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "quality": 88,
+        "lossy": true,
+        "encodingPsnrDb": 37.9881
+      },
+      "auxiliary": {
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "sampleDimensions": [
+          512,
+          512
+        ],
+        "atlasDimensions": [
+          2048,
+          512
+        ],
+        "quality": 92,
+        "lossy": true,
+        "normalFilter": "Normalize source vectors, Lanczos resize each linear vector channel, renormalize, quantize to RGB8",
+        "normalEncodingError": {
+          "meanDegrees": 1.10609,
+          "p95Degrees": 2.22861,
+          "maxDegrees": 5.26678
+        },
+        "roughnessEncodingPsnrDb": 45.3552,
+        "metricScope": "Encoding error at the final 512 resolution, including normal 8-bit quantization; excludes the deliberate spatial downsampling from 1024.",
+        "browserDecode": "Decode opaque WebP without color profiles; read red from a 2D canvas, split four horizontal tiles, normalize reconstructed normals, and use NoColorSpace textures."
+      }
+    },
+    {
+      "kind": "rust",
+      "sourceFiles": {
+        "map": {
+          "path": "assets/textures/rusty_metal_sheet-map.jpg",
+          "bytes": 792753
+        },
+        "normal": {
+          "path": "assets/textures/rusty_metal_sheet-normal.jpg",
+          "bytes": 409077
+        },
+        "roughness": {
+          "path": "assets/textures/rusty_metal_sheet-roughness.jpg",
+          "bytes": 626624
+        }
+      },
+      "sourceBytes": 1828454,
+      "optimizedBytes": 247254,
+      "color": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "quality": 88,
+        "lossy": true,
+        "encodingPsnrDb": 38.391
+      },
+      "auxiliary": {
+        "sourceDimensions": [
+          1024,
+          1024
+        ],
+        "sampleDimensions": [
+          512,
+          512
+        ],
+        "atlasDimensions": [
+          2048,
+          512
+        ],
+        "quality": 92,
+        "lossy": true,
+        "normalFilter": "Normalize source vectors, Lanczos resize each linear vector channel, renormalize, quantize to RGB8",
+        "normalEncodingError": {
+          "meanDegrees": 0.42451,
+          "p95Degrees": 0.85684,
+          "maxDegrees": 3.80545
+        },
+        "roughnessEncodingPsnrDb": 41.517,
+        "metricScope": "Encoding error at the final 512 resolution, including normal 8-bit quantization; excludes the deliberate spatial downsampling from 1024.",
+        "browserDecode": "Decode opaque WebP without color profiles; read red from a 2D canvas, split four horizontal tiles, normalize reconstructed normals, and use NoColorSpace textures."
+      }
+    }
+  ],
+  "runtime": {
+    "surfaces": {
+      "concrete": {
+        "meters": 4,
+        "map": {
+          "path": "assets/optimized/textures/concrete-color.webp",
+          "mime": "image/webp",
+          "bytes": 313646,
+          "gzipBytes": 313764,
+          "sha256": "b75cddfc660d66d3cf5b51b059e56e0018aa508073364328c4eae4944b5c7ed4",
+          "width": 1024,
+          "height": 1024
+        },
+        "aux": {
+          "path": "assets/optimized/textures/concrete-aux.webp",
+          "mime": "image/webp",
+          "bytes": 61928,
+          "gzipBytes": 61966,
+          "sha256": "ad1c27a8764fdb488e49134d28dc3f334bad46be70eef013e318eade695954a2",
+          "codec": "normal-rgb-roughness-gray-atlas",
+          "tileSize": 512,
+          "width": 2048,
+          "height": 512,
+          "layout": [
+            "normalR",
+            "normalG",
+            "normalB",
+            "roughness"
+          ],
+          "colorSpace": "none",
+          "readChannel": "red"
+        }
+      },
+      "asphalt": {
+        "meters": 3,
+        "map": {
+          "path": "assets/optimized/textures/asphalt-color.webp",
+          "mime": "image/webp",
+          "bytes": 455162,
+          "gzipBytes": 455320,
+          "sha256": "ed86c9167c024e5966cd4865d01bd001d328cc4b83d16569df54eb49bc412c79",
+          "width": 1024,
+          "height": 1024
+        },
+        "aux": {
+          "path": "assets/optimized/textures/asphalt-aux.webp",
+          "mime": "image/webp",
+          "bytes": 327370,
+          "gzipBytes": 327488,
+          "sha256": "15cf2aec442dae474847e5ee083f959b43260ba470a81528a99a26a4f44a2c94",
+          "codec": "normal-rgb-roughness-gray-atlas",
+          "tileSize": 512,
+          "width": 2048,
+          "height": 512,
+          "layout": [
+            "normalR",
+            "normalG",
+            "normalB",
+            "roughness"
+          ],
+          "colorSpace": "none",
+          "readChannel": "red"
+        }
+      },
+      "brick": {
+        "meters": 3,
+        "map": {
+          "path": "assets/optimized/textures/brick-color.webp",
+          "mime": "image/webp",
+          "bytes": 252084,
+          "gzipBytes": 252182,
+          "sha256": "a3b98c2c9827229f3073768073279b75ec4662f3fc0d081f9b22a8098428f0c2",
+          "width": 1024,
+          "height": 1024
+        },
+        "aux": {
+          "path": "assets/optimized/textures/brick-aux.webp",
+          "mime": "image/webp",
+          "bytes": 246774,
+          "gzipBytes": 246872,
+          "sha256": "5d87192580e2f93f849d4bc137951a2153097dd5d4d47b752a2fd4dbf0bff4ee",
+          "codec": "normal-rgb-roughness-gray-atlas",
+          "tileSize": 512,
+          "width": 2048,
+          "height": 512,
+          "layout": [
+            "normalR",
+            "normalG",
+            "normalB",
+            "roughness"
+          ],
+          "colorSpace": "none",
+          "readChannel": "red"
+        }
+      },
+      "rust": {
+        "meters": 2,
+        "map": {
+          "path": "assets/optimized/textures/rust-color.webp",
+          "mime": "image/webp",
+          "bytes": 177416,
+          "gzipBytes": 177489,
+          "sha256": "ac49eb97e3823d5de03fe7e6f3ea03a2451388faf4e258c48ad82122004c5443",
+          "width": 1024,
+          "height": 1024
+        },
+        "aux": {
+          "path": "assets/optimized/textures/rust-aux.webp",
+          "mime": "image/webp",
+          "bytes": 69838,
+          "gzipBytes": 69692,
+          "sha256": "ba21b44db58ef4d97599cbe94754d49e0d97c3f64d88106a7f48bf5a21e1e919",
+          "codec": "normal-rgb-roughness-gray-atlas",
+          "tileSize": 512,
+          "width": 2048,
+          "height": 512,
+          "layout": [
+            "normalR",
+            "normalG",
+            "normalB",
+            "roughness"
+          ],
+          "colorSpace": "none",
+          "readChannel": "red"
+        }
+      }
+    },
+    "characters": {
+      "soldier": {
+        "path": "assets/optimized/characters/responder.glb-shuffle",
+        "mime": "model/gltf-binary",
+        "bytes": 1001832,
+        "gzipBytes": 364280,
+        "sha256": "a2b1b479e7f56598ae7865d2c7d4b5c2e9cb83a09c22702f312cc0d90ce0e83c",
+        "codec": "byte-shuffle",
+        "shuffle": {
+          "byteOffset": 17484,
+          "byteLength": 757200,
+          "width": 4
+        },
+        "decodedSha256": "a766bab51f422253071d92dba1239788369004de425a762532f1a903be762276",
+        "decodedPath": "assets/optimized/characters/responder.glb"
+      }
+    },
+    "environment": {
+      "sky": {
+        "path": "assets/optimized/environment/sky.rgbe-xdelta",
+        "mime": "application/octet-stream",
+        "bytes": 2097152,
+        "gzipBytes": 613559,
+        "sha256": "b64bbc02d71946aad246d83c762c32b04b65338b0f0eb5089bb08cd97f02bdc1",
+        "codec": "rgbe-xdelta",
+        "width": 1024,
+        "height": 512,
+        "byteOrder": "row-major interleaved RGBE uint8; each channel differs from the previous pixel, reset at every row"
+      }
+    }
+  },
+  "character": {
+    "sourcePath": "assets/characters/responder.glb",
+    "sourceBytes": 2233192,
+    "optimizedBytes": 1001832,
+    "sourceGzipBytes": 1599843,
+    "optimizedStandardGlbGzipBytes": 368166,
+    "optimizedGzipBytes": 364280,
+    "losslessPacking": {
+      "codec": "byte-shuffle",
+      "byteOffset": 17484,
+      "byteLength": 757200,
+      "width": 4,
+      "roundTripByteIdentical": true,
+      "decodedSha256": "a766bab51f422253071d92dba1239788369004de425a762532f1a903be762276",
+      "runtimeDecode": "Copy the packed numeric region before writing. N=byteLength/4; restored[4*i+c]=packed[c*N+i] for c=0..3 and i=0..N-1. Leave every byte outside the region untouched, then create the model/gltf-binary Blob.",
+      "standardGlbPath": "assets/optimized/characters/responder.glb",
+      "gzipBytesSaved": 3886
+    },
+    "preserved": {
+      "meshes": 1,
+      "nodes": 24,
+      "skins": 1,
+      "animationNames": [
+        "Idle",
+        "Walk",
+        "Run"
+      ],
+      "allMeshNodesSkinAnimationAccessorDefinitionsUnchanged": true,
+      "unchangedBinaryBufferViews": 71,
+      "originalCharacterNormalMapUnchanged": true,
+      "allOriginalNonImageBufferViewsByteIdentical": true
+    },
+    "images": [
+      {
+        "imageIndex": 1,
+        "role": "baseColor",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "sourceBytes": 1427217,
+        "optimizedBytes": 195746,
+        "quality": 92,
+        "lossy": true,
+        "encodingPsnrDb": 41.0023
+      }
+    ],
+    "requiredExtension": "EXT_texture_webp (already supported by the vendored GLTFLoader)"
+  },
+  "sky": {
+    "sourcePath": "assets/environment/sky.hdr",
+    "sourceBytes": 1435119,
+    "sourceGzipBytes": 954159,
+    "dimensions": [
+      1024,
+      512
+    ],
+    "optimizedRawBytes": 2097152,
+    "optimizedGzipBytes": 613559,
+    "lossless": true,
+    "pixelRoundTripByteIdentical": true,
+    "decodedRgbeSha256": "0e8a1fb0ba9241bbc2305669fbb66785b8bed8911befdd924eca3a6762b2614a",
+    "runtimeDecode": "After decompressing the container, for every row and each i >= 4: row[i] = (row[i] + row[i-4]) & 255. Prefix #?RADIANCE\\nFORMAT=32-bit_rle_rgbe\\n\\n-Y HEIGHT +X WIDTH\\n and pass the flat RGBE buffer to HDRLoader. The byte count is WIDTH*HEIGHT*4, no RGBE precision or dimensions are reduced.",
+    "compressionNote": "The raw x-delta file is larger than the source RLE HDR; it is intended to be included in the gzip-compressed application container. Do not distribute it as an uncompressed network replacement."
+  },
+  "totals": {
+    "sourceAssetBytes": 9967230,
+    "optimizedRawAssetBytes": 5003202,
+    "individualGzipBytes": 2882612,
+    "individualGzipReductionPercent": 71.08,
+    "note": "Asset totals only; HTML, engine, application code, container metadata and base64 overhead are measured by the build step separately."
+  }
+}

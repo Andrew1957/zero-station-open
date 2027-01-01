@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="station-lobby" content="__STATION_LOBBY__">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10242a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="零号哨站">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    if (/^https?:$/.test(location.protocol) && !new URLSearchParams(location.hash.slice(1)).has('ws')) {
+      for (const [rel,href] of [['manifest','station.webmanifest'],['apple-touch-icon','station-180.png']]) {
+        const link=document.createElement('link');
+        link.rel=rel;
+        link.href=href;
+        document.head.append(link);
+      }
+      if (window.isSecureContext && 'serviceWorker' in navigator)
+        addEventListener('load',()=>navigator.serviceWorker.register('./station-sw.js',{updateViaCache:'none'}).catch(()=>{}));
+    }
+  </script>
+  <meta name="description" content="零号哨站 · 潮汐行动。救出通讯员，护送白鹭号走出风暴。2–4 人联机小队、三章单人战役、物资回收与经典三塔行动。">
+  <title>零号哨站 · 潮汐行动</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310242a'/%3E%3Cpath d='M18 16h28L18 48h28' fill='none' stroke='%23d2f59b' stroke-width='7'/%3E%3C/svg%3E">
+  <style>/*__STYLES__*/</style>
+</head>
+<body>
+<main id="app">
+  <canvas id="view" aria-label="零号哨站三维游戏画面" tabindex="0"></canvas>
+  <div id="shade"></div><div id="damage"></div><div id="flash"></div>
+  <div id="loading"><span class="emblem">Z<span>0</span></span><p><span id="loadStatus">正在准备海岸场景</span><span id="loadDots">...</span></p></div>
+
+  <audio id="score" loop preload="none" src="data:audio/mpeg;base64,__SCORE__"></audio>
+  <section id="menu" class="screen hidden" aria-label="游戏主菜单">
+    <header class="masthead">
+      <div class="brand"><span class="brand-symbol">Z</span><span>ZERO STATION <b>海岸救援队 &nbsp; / &nbsp; 07</b></span></div>
+      <div class="live"><i></i><span id="saveState">本地存档</span><span class="divider"></span><strong id="balance">0</strong> 补给点</div>
+    </header>
+    <div class="menu-copy">
+      <div class="eyebrow"><span class="line"></span> OPERATION &nbsp; / &nbsp; TIDELINE</div>
+      <h1>零号哨站<span class="title-dot">.</span></h1>
+      <div class="subname"><b>潮汐行动</b><i></i><i></i><i></i></div>
+      <p class="intro" id="lead">一艘载着 47 人的渡船，在雾里失去了航向。<br>你是岸上最后一个还能听见他们的人。</p>
+      <div class="difficulty" role="group" aria-label="难度"><button class="selected" data-difficulty="normal">标准行动</button><button data-difficulty="relaxed">轻松探索</button></div>
+      <div class="launch">
+        <button id="campaign" class="primary"><span><small id="actCode">战役 &nbsp; / &nbsp; 01</small><b id="actName">开始战役</b></span><span class="arrow">↗</span></button>
+        <button id="chapters" class="secondary" aria-label="选择章节"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>章节</button>
+      </div>
+      <nav class="sorties" aria-label="其他行动">
+        <button id="teamOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.25"/><path d="M2 20v-2.4C2 11.8 16 11.8 16 17.6V20m-1-15a3 3 0 0 1 0 6m3 2.5q4 1 4 4V20"/></svg>组队联机</button>
+        <button id="raid"><span>01</span>搜打撤 <small>限时回收</small></button>
+        <button id="start"><span>02</span>经典 <small>三塔夺回</small></button>
+      </nav>
+      <div class="tools"><button id="locker">整备与档案</button><button id="help">操作指南</button><button id="settings">设置</button></div>
+      <span id="menuTip" class="hidden"></span>
+    </div>
+    <aside class="chart">
+      <div class="chart-title"><b id="chartName">01 &nbsp; / &nbsp; 最后一班渡船</b><span id="chartTime">05:42</span></div>
+      <canvas id="chart" width="540" height="240" aria-label="任务区域俯视图"></canvas>
+      <div class="chart-foot"><span id="chartZone">西港 · 晨雾</span><span>SECTOR 07 &nbsp; +</span></div>
+    </aside>
+    <footer class="menu-footer"><span>BUILD 07 <i>·</i> <span id="renderMode">实时光影</span></span><div><button id="menuSound" aria-label="切换声音">声音 开</button><button id="quality" aria-label="切换画面质量">画质 自动</button><a id="download" href="zero-station-offline.html" download="零号哨站_潮汐行动_v7.html">下载离线版 ↗</a></div></footer>
+  </section>
+  <section id="teamPanel" class="screen hidden" aria-label="组队联机">
+    <div class="team-card">
+      <header><div class="eyebrow">CO-OP &nbsp; / &nbsp; 02 — 04</div>
+        <button id="teamBack">← 返回主菜单</button></header>
+      <div id="teamEntry">
+        <h2 id="teamTitle">组队联机<span>.</span></h2>
+        <label class="call-sign">呼号 <input id="teamName" maxlength="8" autocomplete="off" spellcheck="false" placeholder="输入昵称"></label>
+        <div class="team-columns">
+          <div id="hostBox">
+            <b>发起行动</b><p id="hostHint">创建小队后，分享邀请链接或让朋友扫码加入。</p>
+            <button class="team-action" id="teamCreate">创建房间</button>
+          </div>
+          <div>
+            <label for="teamCode">加入队友</label>
+            <input id="teamCode" aria-label="邀请链接或房间码" placeholder="粘贴邀请链接或输入房间码" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="600">
+            <button class="team-action" id="teamJoin">加入房间</button>
+          </div>
+        </div>
+        <div class="team-server">
+          <button id="publicLobby">进入公网大厅</button>
+          <button id="serverToggle">设置联机服务器 ▾</button><input id="teamServer" class="hidden" type="url" inputmode="url" placeholder="https://你的联机服务器" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="512">
+          <label id="relayOption" class="hidden"><input type="checkbox" id="relayOnly" checked>仅云端转发<span>取消后尝试直连，队友可能看到网络地址</span></label>
+        </div>
+      </div>
+      <div id="teamLobby" class="hidden">
+        <div class="room-label"><h2 id="roomCode"></h2><span id="roomPlayers"></span></div>
+        <div class="room-layout">
+          <div>
+            <div class="room-options"><button id="mapRelay">三塔协同</button><button id="mapNight">平台守夜</button><button id="teamLevel">标准</button></div>
+            <p id="teamBrief"></p>
+            <ol id="teamRoster"></ol>
+            <button class="team-action" id="teamStart">准备</button>
+          </div>
+          <div class="invitation"><canvas id="inviteQR" width="256" height="256" aria-label="小队邀请二维码"></canvas>
+            <b id="inviteHint">扫码加入</b><span id="inviteHost"></span>
+            <div><button id="copyInvite">复制邀请</button><button id="shareInvite">分享</button></div>
+          </div>
+        </div>
+      </div>
+      <div id="teamStatus" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <input type="file" id="importFile" hidden accept=".json,application/json" aria-label="选择存档文件">
+  <section id="panel" class="screen overlay hidden" aria-label="行动终端">
+   <div class="dialog console">
+    <div class="eyebrow">ZERO STATION &nbsp; / &nbsp; 07</div>
+    <h2 id="panelTitle">章节</h2>
+    <p id="panelText"></p>
+    <div id="rows"></div>
+    <button class="text-button" id="closePanel">← 返回</button>
+   </div>
+  </section>
+  <section id="hud" class="hidden" aria-label="游戏信息">
+    <div class="hud-left"><span class="small-brand">Z <b>ZERO STATION</b></span><div class="mission"><small id="taskName">当前任务</small><strong id="objective">夺回三座信号塔</strong><div id="subtask"></div><div class="relay-chips" id="relayChips"><span id="relay0">A <b>离线</b></span><span id="relay1">B <b>离线</b></span><span id="relay2">C <b>离线</b></span></div></div></div>
+    <div class="compass"><span id="compassLeft">NW</span><span>· · ·</span><b id="heading">N</b><span>· · ·</span><span id="compassRight">NE</span><i></i></div>
+    <div class="hud-right"><div class="stats"><span><small id="timerLabel">行动时间</small><b id="timer">00:00</b></span><span><small>已清除</small><b id="kills">00</b></span></div><button id="pause" aria-label="暂停游戏">Ⅱ</button></div>
+    <canvas id="minimap" width="270" height="270" aria-label="战术地图"></canvas>
+    <div id="teamBars" class="hidden"></div><div id="teamMarkers"></div>
+    <button id="teamMark" class="hidden" aria-label="标记集合点">集合</button>
+    <div id="teamAlert" class="hidden" role="status"></div>
+    <div id="teamDown" class="hidden"></div>
+    <div class="vitals"><div class="health-line"><span class="plus">＋</span><b id="health">100</b><span>生命</span><span id="shieldLabel">护盾 60</span></div><div class="health-track"><i id="healthFill"></i></div><div class="shield-track"><i id="shieldFill"></i></div></div>
+    <div class="weapon-info"><small id="weaponName">AR–07</small><div><b id="ammo">30</b><span>/ ∞</span></div><p id="weaponStatus">R 换弹 <i>·</i> 右键瞄准</p><div class="dash-status"><span>Q 闪避</span><div><i id="dashFill"></i></div></div></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div><div id="hitmarker">×</div>
+    <div id="optic" class="hidden"></div>
+    <div id="threat"></div><div id="confirmHit"></div>
+    <div id="bossHUD" class="hidden"><b id="bossLabel"></b><div><i id="bossHealth"></i></div></div>
+    <div id="danger" class="hidden"></div>
+    <div id="bearing" class="hidden"></div>
+    <div id="lookHelp" class="hidden">方向键转向 · J 开火 · Z 瞄准</div><div id="utility"><span id="ability">F &nbsp; 电磁脉冲</span><span id="switchTip">1 2 3 &nbsp; 切枪</span></div>
+    <div id="worldMarkers"></div>
+    <div id="prompt" class="hidden"><div><kbd>E</kbd><span id="promptText">按住互动</span></div><div class="capture-track"><i id="captureFill"></i></div></div>
+    <div id="toast" aria-live="polite"></div>
+    <div class="tutorial" id="tutorial"><span>WASD 移动</span><span>左键射击 / 右键瞄准</span><span>长按 E 互动</span><span>Shift 冲刺</span></div>
+    <div id="touchControls"><div id="joystick"><div id="joyKnob"></div></div><div class="touch-look-label">拖动右侧瞄准</div><button id="touchFire" aria-label="开火"><span>◎</span><b>开火</b></button><button id="touchReload" aria-label="换弹">换弹</button><button id="touchInteract" aria-label="互动">互动</button><button id="touchSwitch" aria-label="切换武器">切枪</button><button id="touchEMP" aria-label="电磁脉冲">脉冲</button><button id="touchZoom" aria-label="瞄准">瞄准</button><button id="touchDash" aria-label="闪避">闪避</button></div>
+  </section>
+
+  <section id="pauseScreen" class="screen overlay hidden" aria-label="暂停菜单"><div class="dialog"><div class="eyebrow">MISSION ON HOLD</div><h2 id="pauseTitle">行动暂停</h2><p id="pauseBrief">海岸的信号，还在等你。</p><button id="resume" class="primary">继续行动 <span>↗</span></button><button id="pauseHelp" class="secondary">操作指南</button><button id="pauseSettings" class="text-button">设置</button><button id="restartPause" class="text-button">重新开始本局</button><button id="exitMenu" class="text-button">返回主菜单</button><button id="pauseSound" class="text-button">声音 开</button></div></section>
+
+  <section id="result" class="screen overlay hidden" aria-label="行动结算"><div class="dialog result-dialog"><div class="eyebrow" id="resultTag">MISSION COMPLETE</div><h2 id="resultTitle">信号已恢复</h2><p id="resultCopy">你的坐标，已被世界听见。撤离成功。</p><div class="result-stats"><div><b id="resultTime">00:00</b><small>行动耗时</small></div><div><b id="resultKills">0</b><small>清除目标</small></div><div><b id="resultAccuracy">0%</b><small>射击命中率</small></div></div><div class="result-rating" id="resultRating"></div><button id="afterLocker" class="text-button">整备与档案</button><button id="again" class="primary">再来一局 <span>↗</span></button><button id="resultMenu" class="text-button">返回主菜单</button></div></section>
+
+  <section id="helpScreen" class="screen overlay hidden" aria-label="操作指南"><div class="dialog help-dialog"><div class="eyebrow">FIELD MANUAL / 001</div><h2>行动指南</h2><p>跟随绿色目标，靠近并按住互动。橙色目标需要射击。战役每完成一个目标自动保存，H 是撤离区。</p><div class="controls-grid"><div><kbd>W A S D</kbd><span>移动</span></div><div><kbd>鼠标 / 拖动</kbd><span>转动视角</span></div><div><kbd>左键</kbd><span>射击，按住连发</span></div><div><kbd>右键</kbd><span>瞄准</span></div><div><kbd>R</kbd><span>换弹</span></div><div><kbd>E</kbd><span>按住互动</span></div><div><kbd>Shift</kbd><span>冲刺</span></div><div><kbd>Q / 空格</kbd><span>快速闪避</span></div><div><kbd>1 / 2 / 3</kbd><span>步枪 / 霰弹 / 精确</span></div><div><kbd>F</kbd><span>电磁脉冲</span></div><div><kbd>方向键</kbd><span>转动视角</span></div><div><kbd>J / Z</kbd><span>射击 / 切换瞄准</span></div><div><kbd>滚轮</kbd><span>切换武器</span></div><div><kbd>Esc / P</kbd><span>暂停</span></div></div><div class="field-note"><b>生存</b>　脉冲能震慑 18 米内的敌人并清除子弹。脱离伤害 5.5 秒后护盾恢复。红桶可以引爆，小心波及自己。小地图上十字是医疗箱，金色方块是隐藏档案。<br><b>小队</b>　队友扫码加入并准备后，队长点「全员出发」。按 G 或点「集合」标记位置。靠近倒地队友，长按互动 2 秒救援。最后全队在 H 集合 3 秒。<br><b>手机</b>　左手摇杆，右手拖动画面或开火键瞄准。点按瞄准切换倍率，按住互动。建议横屏。<br><b>经典</b>　三座信号塔可自由选择顺序，全部恢复后返回 H。</div><button id="closeHelp" class="primary">明白，准备行动 <span>↗</span></button></div></section>
+  <section id="fatal" class="screen overlay hidden"><div class="dialog"><div class="eyebrow">CONNECTION INTERRUPTED</div><h2>画面暂时无法启动</h2><p id="fatalMessage">请使用支持 WebGL 的浏览器重新打开。</p><button onclick="location.reload()" class="primary">重新加载 ↗</button></div></section>
+</main>
+<!--__PACK__-->
+</body></html>

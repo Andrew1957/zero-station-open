@@ -1,0 +1,27 @@
+node_modules/
+.qa/
+*.zip
+.DS_Store
+
+/dist/SHA256SUMS.txt
+
+# Xcode user state and signed/local products
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.mobileprovision
+*.xcarchive/
+*.ipa
+*.app/
+
+# Local deployment settings
+.openai/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+/cloud/wrangler.jsonc
+*.p12
+*.p8
+*.pem
+*.key

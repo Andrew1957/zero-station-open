@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		41FA13E8160480A0D4A11E09 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C8AF14EB0DA3DE9D03BDD464 /* Foundation.framework */; };
+		65A62F77C212F5FAC3BE038A /* zero-station-offline.html in Resources */ = {isa = PBXBuildFile; fileRef = A7619FAE3C3F59B9CAE6F0C8 /* zero-station-offline.html */; };
+		99288AF56D66E9769712B67F /* SquadServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBF6CD8E6C46EC22FEF992B /* SquadServer.swift */; };
+		C6163392365F60A0A7C68FB7 /* StationUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8C630CCFC6E3B087A067C4F /* StationUITests.swift */; };
+		D3A00DA1E93B4F12D7569543 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C307804900AB820AF44DD6ED /* Assets.xcassets */; };
+		DBC4B242ED6C741C642D1EE1 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4E579DAED8B50B761DD9C8 /* App.swift */; };
+		DE26C74B023D76C3B0482F6B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC72B24CA4CAA7F9F9FF8D6D /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EC797B28C90D35C590923FBB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE8F5F8AB3BF92E3CD2B7927 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 98F64A9FBF75B2DF80A8602A;
+			remoteInfo = ZeroStation;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2073AF35013028DD7D659691 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A7619FAE3C3F59B9CAE6F0C8 /* zero-station-offline.html */ = {isa = PBXFileReference; includeInIndex = 1; name = "zero-station-offline.html"; path = "../dist/zero-station-offline.html"; sourceTree = "<group>"; };
+		A8C630CCFC6E3B087A067C4F /* StationUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StationUITests.swift; sourceTree = "<group>"; };
+		ADBF6CD8E6C46EC22FEF992B /* SquadServer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SquadServer.swift; sourceTree = "<group>"; };
+		BB33EBC82AC8A06EB13EA019 /* StationUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StationUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C307804900AB820AF44DD6ED /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C3AF6E396209576F51D26FE9 /* ZeroStation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZeroStation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8AF14EB0DA3DE9D03BDD464 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		CA4E579DAED8B50B761DD9C8 /* App.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		DC72B24CA4CAA7F9F9FF8D6D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		37CCBB430C97E0C40C3D8B12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE26C74B023D76C3B0482F6B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00EAF169E569E01763AB378 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41FA13E8160480A0D4A11E09 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		43D68FAB445B49EBEF1044AB /* StationUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A8C630CCFC6E3B087A067C4F /* StationUITests.swift */,
+			);
+			name = StationUITests;
+			path = StationUITests;
+			sourceTree = "<group>";
+		};
+		5D3823AD813468621C1665D8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				861D1938E9E935E7CB58A41C /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		861D1938E9E935E7CB58A41C /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C8AF14EB0DA3DE9D03BDD464 /* Foundation.framework */,
+				DC72B24CA4CAA7F9F9FF8D6D /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		B23AE5192B09993BF420B213 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C3AF6E396209576F51D26FE9 /* ZeroStation.app */,
+				BB33EBC82AC8A06EB13EA019 /* StationUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C18C302D9BB193EA76CB32F3 /* ZeroStation */ = {
+			isa = PBXGroup;
+			children = (
+				CA4E579DAED8B50B761DD9C8 /* App.swift */,
+				ADBF6CD8E6C46EC22FEF992B /* SquadServer.swift */,
+				2073AF35013028DD7D659691 /* Info.plist */,
+				C307804900AB820AF44DD6ED /* Assets.xcassets */,
+			);
+			name = ZeroStation;
+			path = ZeroStation;
+			sourceTree = "<group>";
+		};
+		DC3A8CD43D79442713385C04 = {
+			isa = PBXGroup;
+			children = (
+				B23AE5192B09993BF420B213 /* Products */,
+				5D3823AD813468621C1665D8 /* Frameworks */,
+				C18C302D9BB193EA76CB32F3 /* ZeroStation */,
+				A7619FAE3C3F59B9CAE6F0C8 /* zero-station-offline.html */,
+				43D68FAB445B49EBEF1044AB /* StationUITests */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		69FACB93AAB77E46A586552A /* StationUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 89EB7A96F25F28FDDCCCD6EC /* Build configuration list for PBXNativeTarget "StationUITests" */;
+			buildPhases = (
+				DA4B7A6D41DE83063D3C8718 /* Sources */,
+				37CCBB430C97E0C40C3D8B12 /* Frameworks */,
+				CAC5F054705D41F48D1420BB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6E997DFD19AD84D2715B5554 /* PBXTargetDependency */,
+			);
+			name = StationUITests;
+			productName = StationUITests;
+			productReference = BB33EBC82AC8A06EB13EA019 /* StationUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		98F64A9FBF75B2DF80A8602A /* ZeroStation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 869CC51FF13AE77620F3CCA1 /* Build configuration list for PBXNativeTarget "ZeroStation" */;
+			buildPhases = (
+				985E3733496470EEB06B8AC6 /* Sources */,
+				D00EAF169E569E01763AB378 /* Frameworks */,
+				BD60ADC12E533D47A8273453 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZeroStation;
+			productName = ZeroStation;
+			productReference = C3AF6E396209576F51D26FE9 /* ZeroStation.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FE8F5F8AB3BF92E3CD2B7927 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 4E64DEABBB378CC3E6DA6A28 /* Build configuration list for PBXProject "ZeroStation" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DC3A8CD43D79442713385C04;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = B23AE5192B09993BF420B213 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				98F64A9FBF75B2DF80A8602A /* ZeroStation */,
+				69FACB93AAB77E46A586552A /* StationUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BD60ADC12E533D47A8273453 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D3A00DA1E93B4F12D7569543 /* Assets.xcassets in Resources */,
+				65A62F77C212F5FAC3BE038A /* zero-station-offline.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAC5F054705D41F48D1420BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		985E3733496470EEB06B8AC6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBC4B242ED6C741C642D1EE1 /* App.swift in Sources */,
+				99288AF56D66E9769712B67F /* SquadServer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA4B7A6D41DE83063D3C8718 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6163392365F60A0A7C68FB7 /* StationUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6E997DFD19AD84D2715B5554 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ZeroStation;
+			target = 98F64A9FBF75B2DF80A8602A /* ZeroStation */;
+			targetProxy = EC797B28C90D35C590923FBB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3BAE068D8709A8ADC6860CF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 700;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = ZeroStation/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 7.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.zerostation;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4681C1B412AB6E6CF523D16B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7636194FC727A65E4741A314 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		885A11333626F15A14734848 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.zerostation.tests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = ZeroStation;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E29009F2ABD8FA51A5F843F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.zerostation.tests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = ZeroStation;
+			};
+			name = Debug;
+		};
+		E6715A0A11DC68D4C8772734 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 700;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = ZeroStation/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 7.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.zerostation;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4E64DEABBB378CC3E6DA6A28 /* Build configuration list for PBXProject "ZeroStation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4681C1B412AB6E6CF523D16B /* Debug */,
+				7636194FC727A65E4741A314 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		869CC51FF13AE77620F3CCA1 /* Build configuration list for PBXNativeTarget "ZeroStation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6715A0A11DC68D4C8772734 /* Release */,
+				3BAE068D8709A8ADC6860CF9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		89EB7A96F25F28FDDCCCD6EC /* Build configuration list for PBXNativeTarget "StationUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				885A11333626F15A14734848 /* Release */,
+				E29009F2ABD8FA51A5F843F1 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FE8F5F8AB3BF92E3CD2B7927 /* Project object */;
+}

@@ -1,0 +1,772 @@
+{
+  "formatVersion": 1,
+  "release": "Build 07",
+  "passed": true,
+  "artifact": "dist/zero-station-offline.html",
+  "bytes": 5827236,
+  "sha256": "bd0159b5d32875203326d2fd7a9ae1892a9765db8c14ece7969c5db58131e396",
+  "environment": {
+    "node": "v24.18.0",
+    "canvas": "0.1.100"
+  },
+  "scope": "Actual packed scripts/assets run in Node VM with native image decoding and real gameplay. WebGL calls are mocked. The compatibility case executes the Canvas2D software renderer.",
+  "limitations": [
+    "Does not compile GPU shaders or measure browser frame rate.",
+    "Bootstrap decoding is executed in a DOM fixture with real native/pako decompressors. Actual browser rendering requires separate verification.",
+    "Pixel preservation checks apply to model geometry/animation and decoded HDR. Color textures are lossy; normal/roughness textures are resampled to 512 and compressed."
+  ],
+  "results": [
+    {
+      "file": "bootstrap.cjs",
+      "durationSeconds": 0.3,
+      "passed": true,
+      "test": "Delivered browser bootstrap in DOM fixture",
+      "checks": [
+        "native gzip decoder",
+        "JavaScript gzip fallback",
+        "fallback after native failure",
+        "complete script injection",
+        "every decoded asset byte-identical",
+        "offline download link",
+        "zero network requests",
+        "BFCache-safe Blob cleanup",
+        "corrupt package visible error"
+      ],
+      "cases": [
+        {
+          "mode": "native",
+          "decoder": "native",
+          "assetsVerified": 12,
+          "scriptsVerified": 28,
+          "externalRequests": 0,
+          "blobCleanup": true
+        },
+        {
+          "mode": "javascript",
+          "decoder": "javascript",
+          "assetsVerified": 12,
+          "scriptsVerified": 28,
+          "externalRequests": 0,
+          "blobCleanup": true
+        },
+        {
+          "mode": "native-error",
+          "decoder": "javascript",
+          "assetsVerified": 12,
+          "scriptsVerified": 28,
+          "externalRequests": 0,
+          "blobCleanup": true
+        },
+        {
+          "mode": "native",
+          "corrupt": true,
+          "errorVisible": true
+        }
+      ]
+    },
+    {
+      "file": "webapp.cjs",
+      "durationSeconds": 0.3,
+      "passed": true,
+      "test": "Web app",
+      "checks": [
+        "versioned install",
+        "reject sign-in screens",
+        "cache-only normal launch",
+        "offline reload",
+        "bypass room API and private URLs",
+        "preserve unrelated caches"
+      ]
+    },
+    {
+      "file": "resource-integrity.cjs",
+      "durationSeconds": 2.5,
+      "passed": true,
+      "test": "Release package resource integrity",
+      "checks": [
+        "gzip and binary package bounds",
+        "no external script tags",
+        "all 10 packed assets embedded",
+        "four 1024×1024 color maps and four 2048×512 auxiliary atlases decode",
+        "runtime reconstructs eight 512×512 linear normal/roughness maps",
+        "surface material caching",
+        "raw and unshuffled asset SHA-256 match",
+        "model nodes/meshes/skins/animations unchanged",
+        "every model accessor byte-identical",
+        "decoded HDR radiance byte-identical",
+        "packaged scripts match source"
+      ],
+      "htmlBytes": 5827236,
+      "htmlSha256": "bd0159b5d32875203326d2fd7a9ae1892a9765db8c14ece7969c5db58131e396",
+      "modelAccessors": 70,
+      "animations": [
+        "Idle",
+        "Walk",
+        "Run"
+      ],
+      "textures": [
+        {
+          "key": "surfaces.concrete.map",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 313646
+        },
+        {
+          "key": "surfaces.concrete.aux",
+          "width": 2048,
+          "height": 512,
+          "bytes": 61928
+        },
+        {
+          "key": "surfaces.asphalt.map",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 455162
+        },
+        {
+          "key": "surfaces.asphalt.aux",
+          "width": 2048,
+          "height": 512,
+          "bytes": 327370
+        },
+        {
+          "key": "surfaces.brick.map",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 252084
+        },
+        {
+          "key": "surfaces.brick.aux",
+          "width": 2048,
+          "height": 512,
+          "bytes": 246774
+        },
+        {
+          "key": "surfaces.rust.map",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 177416
+        },
+        {
+          "key": "surfaces.rust.aux",
+          "width": 2048,
+          "height": 512,
+          "bytes": 69838
+        }
+      ],
+      "materials": [
+        {
+          "kind": "concrete",
+          "colorResolution": 1024,
+          "normalResolution": 512,
+          "roughnessResolution": 512
+        },
+        {
+          "kind": "asphalt",
+          "colorResolution": 1024,
+          "normalResolution": 512,
+          "roughnessResolution": 512
+        },
+        {
+          "kind": "brick",
+          "colorResolution": 1024,
+          "normalResolution": 512,
+          "roughnessResolution": 512
+        },
+        {
+          "kind": "rust",
+          "colorResolution": 1024,
+          "normalResolution": 512,
+          "roughnessResolution": 512
+        }
+      ],
+      "hdr": {
+        "width": 1024,
+        "height": 512,
+        "decodedSha256": "e3368021dc1d3366599679ddbb2aa4e3188827052782ce4d8cda5f6fac406195"
+      }
+    },
+    {
+      "file": "npc-combat.cjs",
+      "durationSeconds": 0.4,
+      "passed": true,
+      "test": "Shipped NPC model and combat",
+      "checks": [
+        "Idle/Walk/Run available",
+        "real walk animation advances",
+        "independent clone skeletons",
+        "finite bone hit spheres",
+        "grounded enemies",
+        "critical head hits",
+        "kill/death lifecycle",
+        "solid cover blocks shots",
+        "wave cap",
+        "finite animated muzzle positions",
+        "actor cleanup"
+      ],
+      "hits": 2,
+      "kills": 1,
+      "damage": 114
+    },
+    {
+      "file": "rooms.cjs",
+      "durationSeconds": 0.3,
+      "passed": true,
+      "test": "Real HTTP and WebSockets on loopback plus virtual expiry clock",
+      "checks": [
+        "asset allowlist",
+        "standalone manifest and icon sizes",
+        "private invitations",
+        "4 slots and full room",
+        "ready gate and rule reset",
+        "guest permissions",
+        "input bounds and previous-round rejection",
+        "team pause",
+        "reconnect with retained identity",
+        "results and rematch",
+        "kick, disband and 45s expiry",
+        "no remote native room creation"
+      ]
+    },
+    {
+      "file": "cloud-api.cjs",
+      "durationSeconds": 0.1,
+      "passed": true,
+      "transport": "SQLite",
+      "verified": "room isolation, mailbox sequence, one-way controls, removal and room closure"
+    },
+    {
+      "file": "cloud-party.cjs",
+      "durationSeconds": 3.1,
+      "passed": true,
+      "transport": "SQLite",
+      "verified": "4 clients, concurrent joins, full, ready, fanout, resume and input, kick, reuse slot, leave, close"
+    },
+    {
+      "file": "cloud-play.cjs",
+      "durationSeconds": 31.5,
+      "passed": true,
+      "transport": "SQLite",
+      "verified": "relay-only, invite, two players, pause, move, marker, EMP, shoot, reload, two missions, rematch, 250 credits, disband",
+      "metrics": {
+        "calls": 411,
+        "failures": 1,
+        "maxBody": 2068,
+        "peak": 3,
+        "reordered": 74
+      }
+    },
+    {
+      "file": "squad.cjs",
+      "durationSeconds": 30.3,
+      "passed": true,
+      "test": "Two VM clients over live loopback WebSockets. Fixture placement, no GPU",
+      "checks": [
+        "no automatic networking",
+        "invite + ready",
+        "shared pause",
+        "movement + marker",
+        "EMP",
+        "guest fire and reload",
+        "downed ally and rescue",
+        "reconnect retains player and stats",
+        "reload interrupted by disconnection",
+        "movement bounds",
+        "three radio towers",
+        "all-player extraction",
+        "separate single-player record",
+        "four night waves and reward",
+        "rematch",
+        "wipe and disband",
+        "return to solo"
+      ]
+    },
+    {
+      "file": "mobile-input.cjs",
+      "durationSeconds": 5,
+      "passed": true,
+      "test": "Touch handlers in VM, no browser/GPU",
+      "checks": [
+        "async real asset initialization",
+        "two friendly human actors",
+        "touch mode",
+        "no pointer lock",
+        "drag look",
+        "joystick movement and release",
+        "hold fire and release",
+        "reload",
+        "dash",
+        "hold interact",
+        "visibility pause and resume",
+        "lost pointer capture release",
+        "pause clears held controls"
+      ],
+      "snapshot": {
+        "state": "playing",
+        "difficulty": "normal",
+        "hp": 100,
+        "shield": 60,
+        "ammo": 29,
+        "weapon": 0,
+        "audio": null,
+        "batchSavings": 991,
+        "team": null,
+        "cooperation": null,
+        "mission": {
+          "mode": "classic",
+          "chapter": 0,
+          "stage": 0,
+          "mask": 0,
+          "hold": 0,
+          "relaxed": false,
+          "title": "三塔夺回",
+          "objective": "",
+          "remaining": null,
+          "cargo": 0,
+          "bag": [],
+          "recent": "",
+          "pulseDelay": 0,
+          "attack": 0,
+          "boss": null
+        },
+        "credits": 0,
+        "logs": 0,
+        "mod": 0,
+        "reloading": false,
+        "elapsed": 5.799999999999994,
+        "captured": 1,
+        "position": {
+          "x": -24,
+          "y": 1.68,
+          "z": -2
+        },
+        "yaw": -0.21,
+        "pitch": -0.11399999999999999,
+        "enemies": 7,
+        "npcs": 2,
+        "assets": {
+          "surfaces": 4,
+          "failed": 0,
+          "sky": true
+        },
+        "stats": {
+          "shots": 3,
+          "hits": 0,
+          "kills": 0
+        },
+        "errors": [],
+        "drawCalls": 0,
+        "graphics": {
+          "enabled": true,
+          "usingDirect": false,
+          "quality": "auto",
+          "width": 1360,
+          "height": 850,
+          "bloomWidth": 340,
+          "bloomHeight": 213,
+          "environment": true,
+          "photographicSky": true,
+          "exposure": 1.02,
+          "environmentIntensity": 0.9,
+          "failed": false,
+          "reason": ""
+        },
+        "graphicsErrors": []
+      }
+    },
+    {
+      "file": "integration.cjs",
+      "durationSeconds": 9.2,
+      "passed": true,
+      "test": "Actual input handlers and RAF with real Three/Canvas textures; GPU calls mocked, no browser",
+      "checks": [
+        "async real GLB, twelve photographic maps, and HDR initialization",
+        "two animated friendly actors with collision",
+        "grounded human enemies",
+        "materials/weapon/graphics initialization",
+        "menu/help",
+        "start",
+        "keyboard movement",
+        "pointer firing",
+        "reload and magazine animation",
+        "pause freezes time",
+        "resume",
+        "dash",
+        "return menu cleanup",
+        "difficulty",
+        "walk actual collision-respecting paths to three relays",
+        "hold E captures",
+        "return extraction victory",
+        "best score",
+        "restart",
+        "death",
+        "restart cleanup"
+      ],
+      "legs": [
+        57,
+        55,
+        43
+      ],
+      "won": {
+        "state": "won",
+        "difficulty": "relaxed",
+        "hp": 100,
+        "shield": 89.78933333333204,
+        "ammo": 30,
+        "weapon": 0,
+        "audio": null,
+        "batchSavings": 991,
+        "team": null,
+        "cooperation": null,
+        "mission": {
+          "mode": "classic",
+          "chapter": 0,
+          "stage": 0,
+          "mask": 0,
+          "hold": 0,
+          "relaxed": true,
+          "title": "三塔夺回",
+          "objective": "",
+          "remaining": null,
+          "cargo": 0,
+          "bag": [],
+          "recent": "",
+          "pulseDelay": 0,
+          "attack": 0,
+          "boss": null
+        },
+        "credits": 90,
+        "logs": 0,
+        "mod": 0,
+        "reloading": false,
+        "elapsed": 49.83333333333399,
+        "captured": 3,
+        "position": {
+          "x": -1.010320043090033e-17,
+          "y": 1.68,
+          "z": 27.416666666662753
+        },
+        "yaw": -3.141592653589793,
+        "pitch": 0,
+        "enemies": 13,
+        "npcs": 2,
+        "assets": {
+          "surfaces": 4,
+          "failed": 0,
+          "sky": true
+        },
+        "stats": {
+          "shots": 0,
+          "hits": 0,
+          "kills": 0
+        },
+        "errors": [],
+        "drawCalls": 0,
+        "graphics": {
+          "enabled": true,
+          "usingDirect": false,
+          "quality": "auto",
+          "width": 1360,
+          "height": 850,
+          "bloomWidth": 340,
+          "bloomHeight": 213,
+          "environment": true,
+          "photographicSky": true,
+          "exposure": 1.02,
+          "environmentIntensity": 0.9,
+          "failed": false,
+          "reason": ""
+        },
+        "graphicsErrors": []
+      },
+      "graphics": {
+        "enabled": true,
+        "usingDirect": false,
+        "quality": "auto",
+        "width": 1360,
+        "height": 850,
+        "bloomWidth": 340,
+        "bloomHeight": 213,
+        "environment": true,
+        "photographicSky": true,
+        "exposure": 1.02,
+        "environmentIntensity": 0.9,
+        "failed": false,
+        "reason": ""
+      },
+      "cleanFinal": {
+        "scene": 9,
+        "particles": 0,
+        "tracers": 0
+      }
+    },
+    {
+      "file": "campaign.cjs",
+      "durationSeconds": 8.2,
+      "passed": true,
+      "difficulty": "relaxed",
+      "test": "Campaign via real movement, aiming, fire and interaction events in VM",
+      "steps": [
+        "回收西港求救信标",
+        "恢复 A 站备用电源",
+        "找到通讯员林遥",
+        "护送林遥到 H 撤离区",
+        "击毁干扰器 · 0/3",
+        "启动东堤 B 站",
+        "留在 B 站绿圈内 · 28s",
+        "上传航线到 C 站",
+        "切换 C 站追踪信号",
+        "击毁「潮汐」截击机",
+        "限时返回 H 撤离区"
+      ],
+      "summaries": [
+        [
+          "01 / 最后一班渡船",
+          100,
+          35.964999999999414,
+          {
+            "shots": 0,
+            "hits": 0,
+            "kills": 0
+          }
+        ],
+        [
+          "02 / 雨幕里的航标",
+          100,
+          69.27999999999963,
+          {
+            "shots": 19,
+            "hits": 16,
+            "kills": 12
+          }
+        ],
+        [
+          "03 / 天亮之前",
+          100,
+          38.684999999999356,
+          {
+            "shots": 6,
+            "hits": 6,
+            "kills": 1
+          }
+        ]
+      ],
+      "logs": 7,
+      "credits": 330
+    },
+    {
+      "file": "campaign.cjs --normal",
+      "durationSeconds": 9.3,
+      "passed": true,
+      "difficulty": "normal",
+      "test": "Campaign via real movement, aiming, fire and interaction events in VM",
+      "steps": [
+        "回收西港求救信标",
+        "恢复 A 站备用电源",
+        "找到通讯员林遥",
+        "护送林遥到 H 撤离区",
+        "击毁干扰器 · 0/3",
+        "启动东堤 B 站",
+        "留在 B 站绿圈内 · 28s",
+        "上传航线到 C 站",
+        "切换 C 站追踪信号",
+        "击毁「潮汐」截击机",
+        "限时返回 H 撤离区"
+      ],
+      "summaries": [
+        [
+          "01 / 最后一班渡船",
+          100,
+          35.964999999999414,
+          {
+            "shots": 0,
+            "hits": 0,
+            "kills": 0
+          }
+        ],
+        [
+          "02 / 雨幕里的航标",
+          100,
+          69.27999999999963,
+          {
+            "shots": 16,
+            "hits": 16,
+            "kills": 12
+          }
+        ],
+        [
+          "03 / 天亮之前",
+          100,
+          45.48499999999921,
+          {
+            "shots": 13,
+            "hits": 10,
+            "kills": 1
+          }
+        ]
+      ],
+      "logs": 7,
+      "credits": 330
+    },
+    {
+      "file": "expeditions.cjs",
+      "durationSeconds": 5.8,
+      "passed": true,
+      "test": "Shipped game with test-only positions and damage fixtures",
+      "checks": [
+        "checkpoint after death",
+        "storage reload",
+        "isolated shotgun ammo and pellet count",
+        "keyboard aim",
+        "explosive barrel",
+        "medkit",
+        "both maps reachable",
+        "loot replacement",
+        "no payout on death",
+        "retry",
+        "single payout",
+        "preserves campaign",
+        "map cleanup",
+        "invalid and blocked storage"
+      ],
+      "results": [
+        {
+          "platform": true,
+          "expected": 195,
+          "credits": 195
+        },
+        {
+          "platform": false,
+          "expected": 390,
+          "credits": 585
+        },
+        {
+          "platform": true,
+          "expected": 585,
+          "credits": 1170
+        }
+      ]
+    },
+    {
+      "file": "boundaries.cjs",
+      "durationSeconds": 4.8,
+      "passed": true,
+      "test": "Clock and checkpoint fixtures",
+      "checks": [
+        "final checkpoint position",
+        "timeout then new evacuation window",
+        "raid timeout loses cargo",
+        "cinematic and return to base",
+        "no double payout",
+        "replay after completion",
+        "chapter selector cancel preserves progress"
+      ]
+    },
+    {
+      "file": "progress.cjs",
+      "durationSeconds": 4.8,
+      "passed": true,
+      "test": "Portable save and checkpoint fixtures",
+      "spawns": [
+        {
+          "chapter": 1,
+          "stage": 0,
+          "patrols": 4
+        },
+        {
+          "chapter": 1,
+          "stage": 1,
+          "patrols": 4
+        },
+        {
+          "chapter": 1,
+          "stage": 2,
+          "patrols": 4
+        },
+        {
+          "chapter": 1,
+          "stage": 3,
+          "patrols": 4
+        },
+        {
+          "chapter": 2,
+          "stage": 0,
+          "patrols": 4
+        },
+        {
+          "chapter": 2,
+          "stage": 1,
+          "patrols": 4
+        },
+        {
+          "chapter": 2,
+          "stage": 2,
+          "patrols": 7
+        },
+        {
+          "chapter": 2,
+          "stage": 3,
+          "patrols": 4
+        },
+        {
+          "chapter": 3,
+          "stage": 0,
+          "patrols": 4
+        },
+        {
+          "chapter": 3,
+          "stage": 1,
+          "patrols": 4
+        },
+        {
+          "chapter": 3,
+          "stage": 2,
+          "patrols": 6
+        }
+      ],
+      "checks": [
+        "individual records per difficulty and area",
+        "no duplicate purchase",
+        "invalid backup isolation",
+        "cancel and confirm import",
+        "durable equipment",
+        "all objective spawns",
+        "saved jammer mask",
+        "difficulty changes preserve record rules"
+      ]
+    },
+    {
+      "file": "compatibility.cjs",
+      "durationSeconds": 7.3,
+      "passed": true,
+      "test": "Software renderer in Node with native Canvas2D at 640x360",
+      "checks": [
+        "fallback context",
+        "nonblank changing scenes",
+        "map trails clear solid cover on both maps"
+      ],
+      "renders": [
+        {
+          "name": "port menu",
+          "sha256": "c5fa06e84cdb68365aae591aa6344ecf1e45d5cc615254337ef7cdaeaf945b01",
+          "sampledColors": 1111
+        },
+        {
+          "name": "opening",
+          "sha256": "4b357774cc22d6824a3681670f642e208408bb472527d887d8fb2074dc72e518",
+          "sampledColors": 1113
+        },
+        {
+          "name": "night",
+          "sha256": "ac439b36a34b7b506095dd3b751bc1cbef09b744cfb93c61dd71a64b2f90f993",
+          "sampledColors": 983
+        },
+        {
+          "name": "final scene",
+          "sha256": "ae17c3c34545d90279ae6fde2dce8c5f7808175d453b4c1aaec6778aa7ea90b3",
+          "sampledColors": 1219
+        }
+      ]
+    }
+  ]
+}

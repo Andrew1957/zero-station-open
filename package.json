@@ -1,0 +1,27 @@
+{
+  "name": "zero-station",
+  "private": true,
+  "license": "MIT",
+  "version": "7.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:cloud": "node build.mjs && node cloud/stage.mjs .qa/online",
+    "package": "python3 scripts/package-release.py",
+    "test": "node build.mjs && node tests/run.cjs",
+    "start": "node scripts/serve.mjs",
+    "squad": "node scripts/serve.mjs --lan",
+    "ios": "python3 scripts/ios-device.py",
+    "ios:install": "python3 scripts/ios-device.py --install",
+    "character": "node scripts/build-responder.cjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "qrcode-generator": "2.0.4"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}
